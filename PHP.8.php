@@ -22,4 +22,24 @@ $uczniowie = [
 ];
 echo'<br />';
 print_r($uczniowie[1]["imie"] . " " . $uczniowie[1]["nazwisko"] . " ma ocenę: " . $uczniowie[1]["ocena"]);
+
+// Zadanie 5
+$liczbyKwadratowe = range(1, 5);
+$tekstKwadratow = array_map(function ($liczba) {
+    $kwadrat = $liczba * $liczba;
+    return "Kwadrat liczby $liczba to $kwadrat";
+}, $liczbyKwadratowe);
+
+echo '<br />';
+foreach ($tekstKwadratow as $tekst) {
+    echo $tekst . '<br />';
+}
+
+// Zadanie 6
+$liczby = range(1, 10);
+$liczbyWiekszeOd5 = array_filter($liczby, function ($liczba) {
+    return $liczba > 5;
+});
+
+echo 'Liczby większe od 5: ' . implode(', ', $liczbyWiekszeOd5) . '<br />';
 ?>
